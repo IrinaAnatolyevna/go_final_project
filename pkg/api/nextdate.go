@@ -1,6 +1,7 @@
 package api
 
 import (
+        "log"
 	"net/http"
 	"time"
 
@@ -36,6 +37,12 @@ func nextDayHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// ответ
-	w.Write([]byte(next))
+        w.Header().Set("Content-Type", "text/plain; charset=utf-8")
+        w.WriteHeader(http.StatusOK)
+
+        if _, err := w.Write([]byte(next)); err != nil {
+            // хотя бы логируем
+            log.Println("write error:", err)
+            return
+        }
 }
